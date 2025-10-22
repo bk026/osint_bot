@@ -1,0 +1,12 @@
+services:
+  - type: "worker"
+    name: "osint-bot-worker"
+    env: "python"
+    branch: "main"
+    repo: "git@github.com:yourname/yourrepo.git"
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python osint_bot.py"
+    plan: "standard-1x"
+    envVars:
+      - key: TELEGRAM_TOKEN
+        value: "<REPLACE_IN_DASHBOARD_RATHER_THAN_COMMIT>"
